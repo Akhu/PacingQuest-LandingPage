@@ -70,7 +70,7 @@ The captures come from the iOS simulator (iPhone 17 Pro, French, light + dark) w
 3. Convert the PNGs to WebP into `src/assets/app/` (same file names) and rebuild.
 
 ### ⚠️ Deployment
-`.github/workflows/main.yml` builds and publishes to Cloudflare Pages (`branch: main`) **only on pushes to `main`**: feature branches are never deployed.
+Netlify builds and publishes the site from its Git integration, with the build settings and headers in `netlify.toml`. **Every push to `main` goes live** on pacing.quest. Whether other branches and pull requests get preview deploys depends on the Netlify site settings, not on this repo.
 
 ---
 
