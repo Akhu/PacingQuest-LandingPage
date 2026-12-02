@@ -1,13 +1,16 @@
 ---
 export const prerender = true;
 import PEMFlowLayout from '../layouts/PEMFlowLayout.astro';
+import { getImage } from 'astro:assets';
 import Hero from '../components/pemflow/Hero.astro';
-import FeaturesSection from '../components/pemflow/FeaturesSection.astro';
-import VisualizeSection from '../components/pemflow/VisualizeSection.astro';
-import PrivacySection from '../components/pemflow/PrivacySection.astro';
-import SymptomsSection from '../components/pemflow/SymptomsSection.astro';
-import SupportSection from '../components/pemflow/SupportSection.astro';
-import FaqSection from '../components/pemflow/FaqSection.astro';
+import Gestes from '../components/pemflow/Gestes.astro';
+import Recul from '../components/pemflow/Recul.astro';
+import Journal from '../components/pemflow/Journal.astro';
+import Nuit from '../components/pemflow/Nuit.astro';
+import PourQui from '../components/pemflow/PourQui.astro';
+import Soutenir from '../components/pemflow/Soutenir.astro';
+import Faq from '../components/pemflow/Faq.astro';
+import tendances from '../assets/app/tendances.webp';
 import {
   SITE_NAME,
   TAGLINE,
@@ -24,6 +27,7 @@ const description =
   "Journal de suivi quotidien pour iPhone : fatigue, activités, symptômes, sommeil et crashs. Pour le pacing, l'EM/SFC et le Covid long. Gratuit, sans compte.";
 
 const siteUrl = Astro.site!.href;
+const screenshot = await getImage({ src: tendances, width: 600, format: 'webp' });
 
 // No aggregateRating on purpose: only publish ratings that can be verified.
 const jsonLd = [
@@ -39,7 +43,7 @@ const jsonLd = [
     inLanguage: 'fr',
     installUrl: APP_STORE_URL,
     image: new URL(OG_IMAGE.src, siteUrl).href,
-    screenshot: new URL('/images/pacingquest/optimized/trends-512.webp', siteUrl).href,
+    screenshot: new URL(screenshot.src, siteUrl).href,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
     author: { '@type': 'Person', name: CREATOR.name, url: CREATOR.url },
   },
@@ -64,10 +68,11 @@ const jsonLd = [
 
 <PEMFlowLayout title={title} description={description} jsonLd={jsonLd}>
   <Hero />
-  <FeaturesSection />
-  <VisualizeSection />
-  <PrivacySection />
-  <SymptomsSection />
-  <SupportSection />
-  <FaqSection />
+  <Gestes />
+  <Recul />
+  <Journal />
+  <Nuit />
+  <PourQui />
+  <Soutenir />
+  <Faq />
 </PEMFlowLayout>

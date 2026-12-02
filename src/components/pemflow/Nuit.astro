@@ -1,0 +1,201 @@
+---
+import Phone from './Phone.astro';
+import nuitAccueil from '../../assets/app/nuit-accueil.webp';
+import nuitTendances from '../../assets/app/nuit-tendances.webp';
+
+// Chaque point est appuyé par les CGU ou la fiche App Store (« Données non collectées »).
+const points = [
+  {
+    title: 'Aucun compte à créer',
+    text: "Pas d'inscription, pas d'adresse e-mail à donner : vous ouvrez l'app et vous commencez.",
+  },
+  {
+    title: 'Vos données restent sur votre iPhone',
+    text: "Vos saisies sont enregistrées sur votre téléphone, pas sur un serveur. Si vous supprimez l'app, elles sont supprimées avec elle : pensez à les exporter avant.",
+  },
+  {
+    title: 'Aucune donnée collectée',
+    text: "La fiche App Store l'indique : « Données non collectées ». Pas de publicité, pas de pistage.",
+  },
+];
+---
+
+<section id="confidentialite" class="section nuit on-night" aria-labelledby="nuit-title">
+  <div class="nuit__stars" aria-hidden="true"></div>
+
+  <div class="wrap nuit__grid">
+    <div class="nuit__copy">
+      <p class="eyebrow">Ce que vous notez ne regarde que vous</p>
+      <h2 id="nuit-title" class="h2">La santé, <em>c'est privé</em></h2>
+
+      <ol class="nuit__points">
+        {
+          points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="nuit__dark">
+        Et le soir, l'app suit l'apparence claire ou sombre de votre iPhone.
+      </p>
+    </div>
+
+    <figure class="nuit__visual">
+      <div class="nuit__stage">
+        <div class="nuit__phone nuit__phone--a scroll-in">
+        <Phone
+          src={nuitTendances}
+          alt="Écran Tendances en mode sombre : courbes d'activités, de symptômes et de fatigue sur fond sombre."
+          sizes="(min-width: 60rem) 260px, 44vw"
+          widths={[250, 380, 540, 780]}
+        />
+      </div>
+        <div class="nuit__phone nuit__phone--b scroll-in">
+        <Phone
+          src={nuitAccueil}
+          alt="Écran d'accueil en mode sombre : le bandeau « Bravo, journée remplie » confirme que la journée est notée."
+          sizes="(min-width: 60rem) 260px, 44vw"
+          widths={[250, 380, 540, 780]}
+        />
+      </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .nuit {
+    overflow: hidden;
+    color: #edebff;
+    background: linear-gradient(180deg, var(--night-700) 0%, var(--night-800) 38%, var(--night-900) 100%);
+  }
+
+  /* Un ciel étoilé, statique : quelques points, pas d'animation */
+  .nuit__stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.9;
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%, #fff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 22% 32%, #ffe7a3 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 36% 8%, #fff 50%, transparent 52%),
+      radial-gradient(1px 1px at 47% 24%, #fff 50%, transparent 52%),
+      radial-gradient(1.8px 1.8px at 63% 14%, #fff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 78% 28%, #ffe7a3 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 90% 10%, #fff 50%, transparent 52%),
+      radial-gradient(1px 1px at 14% 62%, #fff 50%, transparent 52%),
+      radial-gradient(1.2px 1.2px at 5% 84%, #fff 50%, transparent 52%),
+      radial-gradient(1.4px 1.4px at 52% 72%, #ffe7a3 50%, transparent 52%),
+      radial-gradient(1px 1px at 70% 90%, #fff 50%, transparent 52%),
+      radial-gradient(1.6px 1.6px at 94% 66%, #fff 50%, transparent 52%);
+  }
+
+  .nuit__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(4rem, 8vw, 6.5rem);
+    align-items: center;
+  }
+
+  .nuit__points {
+    display: grid;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: n;
+    border-top: 1px solid rgb(237 235 255 / 0.18);
+  }
+
+  .nuit__points li {
+    position: relative;
+    padding: 1.75rem 0 1.75rem 3.75rem;
+    border-bottom: 1px solid rgb(237 235 255 / 0.18);
+    counter-increment: n;
+  }
+
+  .nuit__points li::before {
+    content: counter(n);
+    position: absolute;
+    left: 0;
+    top: 1.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgb(255 231 163 / 0.16);
+    color: var(--butter-200);
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .nuit__points h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .nuit__points p {
+    margin: 0;
+    color: rgb(237 235 255 / 0.8);
+  }
+
+  .nuit__dark {
+    margin: 2.25rem 0 0;
+    font-size: 1rem;
+    color: rgb(237 235 255 / 0.72);
+  }
+
+  .nuit__visual {
+    margin: 0 auto;
+    width: min(100%, 34rem);
+  }
+
+  .nuit__stage {
+    position: relative;
+    aspect-ratio: 1 / 1.22;
+  }
+
+  .nuit__phone {
+    position: absolute;
+    width: 47%;
+  }
+
+  .nuit__phone--a {
+    left: 0;
+    top: 10%;
+  }
+
+  .nuit__phone--b {
+    right: 0;
+    top: 0;
+  }
+
+  /* Les téléphones sombres se détachent grâce à une lueur d'aube derrière eux */
+  .nuit__stage::before {
+    content: '';
+    position: absolute;
+    inset: 8% 6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(124 134 244 / 0.4), transparent);
+    filter: blur(18px);
+  }
+
+  @media (min-width: 60rem) {
+    .nuit__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .nuit__visual {
+      width: 100%;
+    }
+  }
+</style>

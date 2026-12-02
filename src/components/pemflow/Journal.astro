@@ -1,0 +1,159 @@
+---
+import Phone from './Phone.astro';
+import journal from '../../assets/app/journal.webp';
+import accueil from '../../assets/app/accueil.webp';
+
+const features = [
+  { title: 'Tri et recherche', text: 'Retrouvez une journée en quelques lettres, ou classez vos notes comme vous préférez.' },
+  { title: "L'humeur de vos notes", text: "Un petit visage résume l'humeur de chaque note : un repère, pas un diagnostic." },
+  { title: 'Un rappel quotidien', text: "Si vous le souhaitez, une notification douce pour penser à remplir votre journée." },
+];
+---
+
+<section id="journal" class="section journal" aria-labelledby="journal-title">
+  <div class="wrap journal__grid">
+    <figure class="journal__visual">
+      <div class="journal__stage">
+        <div class="journal__phone journal__phone--a scroll-in">
+        <Phone
+          src={journal}
+          alt="Écran Mon journal : une barre de recherche et des notes datées, chacune avec un petit visage qui résume l'humeur du texte."
+          sizes="(min-width: 60rem) 270px, 46vw"
+          widths={[260, 400, 560, 800]}
+        />
+      </div>
+        <div class="journal__phone journal__phone--b scroll-in">
+        <Phone
+          src={accueil}
+          alt="Écran d'accueil : un bandeau « Bravo, journée remplie » confirme que la journée est notée."
+          sizes="(min-width: 60rem) 250px, 42vw"
+          widths={[240, 380, 520, 760]}
+        />
+      </div>
+      </div>
+      <figcaption>Captures de l'app, avec des données d'exemple.</figcaption>
+    </figure>
+
+    <div class="journal__copy">
+      <p class="eyebrow">Votre journal</p>
+      <h2 id="journal-title" class="h2">Quelques lignes, <em>quand vous en avez envie</em></h2>
+      <p class="lede">
+        Un journal personnel à côté des chiffres : ce que vous avez vécu aujourd'hui, avec vos mots, sans pression d'écrire tous les jours.
+      </p>
+
+      <ul class="journal__features">
+        {
+          features.map((feature) => (
+            <li>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="journal__release">
+        Tri, recherche et analyse de l'humeur sont arrivés avec la version 1.2.
+        <a href="/mises-a-jour/" class="link">Voir les mises à jour</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journal {
+    background: linear-gradient(180deg, #f1f2ff 0%, var(--blush-100) 100%);
+  }
+
+  .journal__grid {
+    display: grid;
+    gap: clamp(4rem, 8vw, 6.5rem);
+    align-items: center;
+  }
+
+  .journal__copy {
+    order: -1;
+  }
+
+  .journal__visual {
+    margin: 0 auto;
+    width: min(100%, 34rem);
+  }
+
+  .journal__stage {
+    position: relative;
+    aspect-ratio: 1 / 1.22;
+  }
+
+  .journal__phone {
+    position: absolute;
+  }
+
+  .journal__phone--a {
+    left: 0;
+    top: 0;
+    width: 50%;
+  }
+
+  .journal__phone--b {
+    right: 0;
+    top: 14%;
+    width: 44%;
+  }
+
+  .journal__visual figcaption {
+    margin-top: 1.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  .journal__features {
+    display: grid;
+    gap: 1rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .journal__features li {
+    padding: 1.5rem 1.75rem;
+    border-radius: 1.5rem;
+    background: rgb(255 255 255 / 0.62);
+    box-shadow: inset 0 0 0 1px rgb(31 35 71 / 0.08);
+  }
+
+  .journal__features h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  .journal__features p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .journal__release {
+    margin: 2.25rem 0 0;
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .journal__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .journal__visual {
+      width: 100%;
+    }
+
+    /* Sur grand écran, le texte passe à droite pour alterner avec la section précédente */
+    .journal__copy {
+      order: 0;
+      padding-left: 1rem;
+    }
+  }
+</style>

@@ -114,7 +114,7 @@ export const faq = [
   {
     id: 'faq-accessibilite',
     question: "L'app est-elle accessible ?",
-    answer: `<p>Elle a été pensée pour les personnes qui vivent avec une fatigue importante ou des troubles cognitifs : interface douce, couleurs apaisantes, texte lisible. La version 1.2 a amélioré la prise en charge de VoiceOver.</p>`,
+    answer: `<p>Elle a été pensée pour les personnes qui vivent avec une fatigue importante ou des troubles cognitifs : interface douce, couleurs apaisantes, texte lisible. L'app suit l'apparence claire ou sombre de votre iPhone, et la version 1.2 a amélioré la prise en charge de VoiceOver.</p>`,
   },
   {
     id: 'faq-pacing',

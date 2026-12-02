@@ -1,8 +1,6 @@
 ---
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/nunito';
+import '@fontsource-variable/nunito/wght.css';
 import '../styles/global.css';
-import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 import SiteNav from '../components/pemflow/SiteNav.astro';
 import Footer from '../components/pemflow/Footer.astro';
@@ -32,16 +30,12 @@ const ogImageUrl = new URL(OG_IMAGE.src, Astro.site).href;
     <meta name="author" content={CREATOR.name} />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#fdf8f2" />
+    <meta name="theme-color" content="#fffaea" />
     <!-- iOS Safari smart banner pointing to the App Store listing -->
     <meta name="apple-itunes-app" content="app-id=6499503099" />
 
-    <!-- Progressive enhancement: only hide scroll-reveal content when JS is alive -->
-    <script is:inline>document.documentElement.classList.add('js')</script>
-
     <!-- Self-hosted fonts (no third-party request) -->
     <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Icons -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -72,15 +66,12 @@ const ogImageUrl = new URL(OG_IMAGE.src, Astro.site).href;
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
-  <body class="antialiased">
+  <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
-    <div id="scroll-progress" aria-hidden="true"></div>
     <SiteNav />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
     <Footer />
-
-    <script is:inline src="/scripts/animations.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,218 @@
+---
+import Phone from './Phone.astro';
+import WeatherIcon from './WeatherIcon.astro';
+import journeeMeteo from '../../assets/app/journee-meteo.webp';
+import journeeActivites from '../../assets/app/journee-activites.webp';
+import journeeSommeil from '../../assets/app/journee-sommeil.webp';
+
+const steps = [
+  {
+    n: '1',
+    title: 'La météo du jour, puis la fatigue',
+    stage: 'sky',
+    src: journeeMeteo,
+    alt: "Écran Votre journée : les trois météos du jour (soleil, mitigé, orage) et un curseur de fatigue de 1 à 10.",
+  },
+  {
+    n: '2',
+    title: 'Vos activités et vos symptômes',
+    stage: 'mint',
+    src: journeeActivites,
+    alt: "Écran Votre journée : curseurs d'intensité pour les activités physique, émotionnelle et mentale, puis pour les symptômes.",
+  },
+  {
+    n: '3',
+    title: 'Le sommeil, les crashs, quelques mots',
+    stage: 'blush',
+    src: journeeSommeil,
+    alt: "Écran Votre journée : choix entre nuit difficile et sommeil réparateur, zone de texte pour le journal du jour et bouton de sauvegarde.",
+  },
+];
+---
+
+<section id="fonctionnalites" class="section gestes" aria-labelledby="gestes-title">
+  <div class="wrap">
+    <header class="gestes__head">
+      <p class="eyebrow">Le suivi du jour</p>
+      <h2 id="gestes-title" class="h2">Une journée se note en <em>trois gestes</em></h2>
+      <p class="lede">
+        Quelques curseurs, quelques mots : de quoi garder une trace de vos journées sans vous épuiser à le faire.
+      </p>
+    </header>
+
+    <ol class="gestes__steps">
+      {
+        steps.map((step) => (
+          <li class="step">
+            <span class="step__n" aria-hidden="true">{step.n}</span>
+            <h3 class="step__title">{step.title}</h3>
+            {step.n === '1' && (
+              <p>
+                Résumez votre état d'un geste : <WeatherIcon kind="soleil" /> soleil, <WeatherIcon kind="mitige" /> mitigé ou <WeatherIcon kind="orage" /> orage.
+                Un simple curseur note ensuite votre fatigue de 1 à 10.
+              </p>
+            )}
+            {step.n === '2' && (
+              <p>
+                Mentales, physiques, émotionnelles : notez l'intensité de vos activités pour repérer celles qui vous demandent le plus d'énergie.
+                Douleurs, troubles digestifs ou cognitifs : gardez une trace de ce que vous ressentez.
+              </p>
+            )}
+            {step.n === '3' && (
+              <p>
+                Indiquez si votre sommeil a été réparateur et si vous avez traversé un crash. Et quelques lignes dans votre journal, si vous en avez envie.
+              </p>
+            )}
+            <div class={`step__stage step__stage--${step.stage}`}>
+              <Phone
+                class="step__phone scroll-in"
+                src={step.src}
+                alt={step.alt}
+                sizes="(min-width: 60rem) 260px, 60vw"
+                widths={[240, 360, 520, 780]}
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="gestes__note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0"></path>
+      </svg>
+      Et si vous le souhaitez, un rappel quotidien pour penser à remplir votre journée.
+    </p>
+  </div>
+</section>
+
+<style>
+  .gestes {
+    background: var(--paper);
+  }
+
+  .gestes__head {
+    max-width: 40rem;
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+  }
+
+  .gestes__steps {
+    display: grid;
+    gap: clamp(4.5rem, 8vw, 5rem) clamp(2rem, 3.5vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step__n {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--blush-100);
+    color: var(--coral-ink);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .step__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.4rem, 0.5vw + 1.25rem, 1.6rem);
+    line-height: 1.25;
+  }
+
+  .step p {
+    margin: 0 0 2.5rem;
+    color: var(--ink-2);
+  }
+
+  /* Le téléphone sort du bas de la scène, coupé net : on ne voit que le haut de l'écran */
+  .step__stage {
+    position: relative;
+    overflow: hidden;
+    margin-top: auto;
+    padding: 2.25rem 16% 0;
+    height: clamp(24rem, 46vw, 30rem);
+    border-radius: 2rem;
+  }
+
+  .step__stage--sky {
+    background: linear-gradient(180deg, var(--sky-200), var(--sky-100));
+  }
+
+  .step__stage--mint {
+    background: linear-gradient(180deg, #c3ecde, var(--mint-100));
+  }
+
+  .step__stage--blush {
+    background: linear-gradient(180deg, var(--blush-200), var(--blush-100));
+  }
+
+  .gestes__note {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: clamp(4rem, 7vw, 5.5rem) 0 0;
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    background: var(--butter-100);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .gestes__note svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: var(--coral-ink);
+  }
+
+  /* Tablette : le texte à gauche, le téléphone à droite, plutôt qu'une capture géante pleine largeur */
+  @media (min-width: 38rem) and (max-width: 51.99rem) {
+    .step {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .step > :not(.step__stage) {
+      grid-column: 1;
+    }
+
+    .step__stage {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      margin-top: 0;
+      height: 26rem;
+      padding-inline: 18%;
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .gestes__steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step__stage {
+      padding-inline: 14%;
+      height: 27rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .gestes__note {
+      border-radius: 1.5rem;
+    }
+  }
+</style>

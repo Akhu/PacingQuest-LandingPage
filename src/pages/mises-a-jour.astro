@@ -21,54 +21,199 @@ const jsonLd = [
 ---
 
 <PEMFlowLayout title={title} description={description} jsonLd={jsonLd}>
-  <section class="gradient-mesh relative px-4 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40" aria-labelledby="updates-title">
-    <div class="container relative z-10 mx-auto max-w-3xl text-center">
-      <p class="mb-4 text-sm font-bold uppercase tracking-wider text-indigo-700">Journal des versions</p>
-      <h1 id="updates-title" class="mb-5 text-5xl font-semibold text-gray-900 md:text-6xl">
-        Mises <span class="text-gradient">à jour</span>
-      </h1>
-      <p class="text-lg text-gray-700 md:text-xl">
+  <section class="intro grain" aria-labelledby="updates-title">
+    <div class="wrap intro__inner">
+      <p class="eyebrow">Journal des versions</p>
+      <h1 id="updates-title" class="intro__title anim-rise">Mises <em>à jour</em></h1>
+      <p class="lede anim-settle d2">
         Les nouveautés de {SITE_NAME}, version après version. Les mises à jour arrivent directement par l'App Store.
       </p>
     </div>
   </section>
 
-  <section class="px-4 pb-20 md:px-8 md:pb-28" aria-label="Historique des versions">
-    <ol class="relative mx-auto max-w-3xl space-y-8 border-l-2 border-indigo-200 pl-6 md:pl-10">
-      {releases.map((release, index) => (
-        <li class="relative">
-          <span
-            class={`absolute -left-[2.1rem] top-7 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-[#fdf8f2] md:-left-[3.1rem] ${index === 0 ? 'bg-indigo-600' : 'bg-indigo-300'}`}
-            aria-hidden="true"
-          ></span>
-          <article class="glass-card rounded-3xl border border-white/40 p-6 shadow-lg md:p-8" aria-labelledby={`version-${release.version}`}>
-            <header class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h2 id={`version-${release.version}`} class="text-2xl font-semibold text-gray-900 md:text-3xl">
-                Version {release.version}
-              </h2>
-              {index === 0 && (
-                <span class="rounded-full bg-sage-100 px-3 py-1 text-sm font-bold text-sage-800">Dernière version</span>
-              )}
-              <time datetime={release.date} class="w-full text-gray-600 sm:ml-auto sm:w-auto">
-                {formatDate(release.date)}
-              </time>
-            </header>
-            <p class="mb-3 text-lg font-semibold text-indigo-700">{release.title}</p>
-            <ul class="prose-answer text-gray-700">
-              {release.notes.map((note) => <li>{note}</li>)}
-            </ul>
-          </article>
-        </li>
-      ))}
-    </ol>
+  <section class="section releases" aria-label="Historique des versions">
+    <div class="wrap releases__inner">
+      <ol class="timeline">
+        {
+          releases.map((release, index) => (
+            <li class:list={['release', { 'release--latest': index === 0 }]}>
+              <article aria-labelledby={`version-${release.version}`}>
+                <header>
+                  <h2 id={`version-${release.version}`}>Version {release.version}</h2>
+                  {index === 0 && <span class="badge">Dernière version</span>}
+                  <time datetime={release.date}>{formatDate(release.date)}</time>
+                </header>
+                <p class="release__title">{release.title}</p>
+                <ul class="prose-answer">
+                  {release.notes.map((note) => <li>{note}</li>)}
+                </ul>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
 
-    <div class="mx-auto mt-16 max-w-3xl rounded-3xl border border-white/40 bg-white/70 p-8 text-center shadow-lg md:p-10">
-      <h2 class="mb-3 text-2xl font-semibold text-gray-900 md:text-3xl">Pas encore l'app ?</h2>
-      <p class="mb-8 text-gray-600">Gratuite, sans compte, pour iPhone.</p>
-      <AppStoreCta />
-      <p class="mt-8 text-gray-600">
-        Ces évolutions vous sont utiles ? Vous pouvez <a href={KOFI_URL} class="text-link">soutenir le projet sur Ko-fi</a>, sans aucune obligation.
-      </p>
+      <div class="more">
+        <h2>Pas encore l'app ?</h2>
+        <p>Gratuite, sans compte, pour iPhone.</p>
+        <AppStoreCta align="center" />
+        <p class="more__support">
+          Ces évolutions vous sont utiles ? Vous pouvez <a href={KOFI_URL} class="link">soutenir le projet sur Ko-fi</a>, sans aucune obligation.
+        </p>
+      </div>
     </div>
   </section>
 </PEMFlowLayout>
+
+<style>
+  .intro {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(70% 90% at 90% 0%, rgb(255 214 150 / 0.5) 0%, transparent 60%),
+      linear-gradient(180deg, var(--butter-50), var(--butter-100));
+  }
+
+  .intro__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+  }
+
+  .intro__title {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.6rem, 2.6vw + 1.8rem, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .releases {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .releases__inner {
+    max-width: 46rem;
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.4rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .release {
+    position: relative;
+  }
+
+  .release::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 2.1rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 3px var(--indigo), 0 0 0 4px var(--paper);
+  }
+
+  .release--latest::before {
+    background: var(--indigo);
+  }
+
+  .release article {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: 1.75rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .release--latest article {
+    background: var(--butter-50);
+    box-shadow: inset 0 0 0 1px rgb(31 35 71 / 0.18);
+  }
+
+  .release header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .release h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 0.8vw + 1.25rem, 1.85rem);
+  }
+
+  .badge {
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--mint-100);
+    color: var(--mint-ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .release time {
+    width: 100%;
+    color: var(--ink-3);
+    font-size: 0.95rem;
+  }
+
+  .release__title {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--indigo-deep);
+  }
+
+  .release ul {
+    color: var(--ink-2);
+  }
+
+  .more {
+    margin-top: clamp(4.5rem, 9vw, 6.5rem);
+    padding: clamp(2.5rem, 5vw, 3.5rem);
+    border-radius: 2rem;
+    background: var(--butter-100);
+    text-align: center;
+  }
+
+  .more h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.3rem);
+  }
+
+  .more p {
+    margin: 0 0 1.5rem;
+    color: var(--ink-2);
+  }
+
+  .more .more__support {
+    margin: 1.75rem 0 0;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 40rem) {
+    .release time {
+      width: auto;
+      margin-left: auto;
+    }
+  }
+</style>

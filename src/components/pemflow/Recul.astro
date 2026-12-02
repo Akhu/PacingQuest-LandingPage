@@ -1,0 +1,163 @@
+---
+import Phone from './Phone.astro';
+import tendances from '../../assets/app/tendances.webp';
+import fatigueDetail from '../../assets/app/fatigue-detail.webp';
+
+const points = [
+  {
+    title: 'Votre état en bref',
+    text: "Jours depuis le dernier crash, dette de sommeil, activité la plus énergivore : l'essentiel en un coup d'œil.",
+  },
+  {
+    title: "Des tendances jusqu'à 12 mois",
+    text: 'Activités, symptômes, fatigue : voyez si la courbe monte ou descend, sans avoir à tout retenir.',
+  },
+  {
+    title: 'Des données à partager',
+    text: 'Exportez vos données au format CSV pour en parler avec votre médecin ou les relire à tête reposée.',
+  },
+];
+---
+
+<section id="suivi" class="section recul" aria-labelledby="recul-title">
+  <div class="wrap recul__grid">
+    <div class="recul__copy">
+      <p class="eyebrow">Vos tendances</p>
+      <h2 id="recul-title" class="h2">Prenez du recul <em>sur vos journées</em></h2>
+      <p class="lede">Vos saisies deviennent des graphiques lisibles, pour mieux voir ce qui vous coûte de l'énergie.</p>
+
+      <ol class="points">
+        {
+          points.map((point) => (
+            <li>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <figure class="recul__visual">
+      <div class="recul__stage">
+      <div class="recul__phone recul__phone--a scroll-in">
+        <Phone
+        src={tendances}
+        alt="Écran Tendances : courbes d'activités, de symptômes et de fatigue sur les 12 derniers mois, avec une flèche indiquant si la tendance est stable, en hausse ou en baisse."
+        sizes="(min-width: 60rem) 270px, 46vw"
+        widths={[260, 400, 560, 800]}
+      />
+      </div>
+      <div class="recul__phone recul__phone--b scroll-in">
+        <Phone
+        src={fatigueDetail}
+        alt="Écran Fatigue : courbe de fatigue sur un mois avec les périodes de crash signalées, puis courbes des symptômes digestifs et neurologiques."
+        sizes="(min-width: 60rem) 270px, 46vw"
+        widths={[260, 400, 560, 800]}
+      />
+      </div>
+      </div>
+      <figcaption>Captures de l'app, avec des données d'exemple.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .recul {
+    background: linear-gradient(180deg, var(--sky-100) 0%, #f1f2ff 100%);
+  }
+
+  .recul__grid {
+    display: grid;
+    gap: clamp(4rem, 8vw, 6.5rem);
+    align-items: center;
+  }
+
+  .points {
+    display: grid;
+    gap: 0;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: point;
+    border-top: 1px solid var(--line);
+  }
+
+  .points li {
+    position: relative;
+    padding: 1.75rem 0 1.75rem 3.75rem;
+    border-bottom: 1px solid var(--line);
+    counter-increment: point;
+  }
+
+  .points li::before {
+    content: counter(point);
+    position: absolute;
+    left: 0;
+    top: 1.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--sky-200);
+    color: var(--indigo-deep);
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .points h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  .points p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .recul__visual {
+    margin: 0 auto;
+    width: min(100%, 34rem);
+  }
+
+  .recul__stage {
+    position: relative;
+    aspect-ratio: 1 / 1.24;
+  }
+
+  .recul__phone {
+    position: absolute;
+    width: 47%;
+  }
+
+  .recul__phone--a {
+    left: 0;
+    top: 12%;
+  }
+
+  .recul__phone--b {
+    right: 0;
+    top: 0;
+  }
+
+  .recul__visual figcaption {
+    margin-top: 1.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--ink-3);
+  }
+
+  @media (min-width: 60rem) {
+    .recul__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .recul__visual {
+      width: 100%;
+    }
+  }
+</style>

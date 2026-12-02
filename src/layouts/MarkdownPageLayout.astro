@@ -7,14 +7,49 @@ const { frontmatter } = Astro.props;
 ---
 
 <PEMFlowLayout title={`${frontmatter.title} – ${SITE_NAME}`} description={frontmatter.seoDescription ?? frontmatter.description}>
-  <article class="px-4 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
-    <header class="mx-auto mb-10 max-w-prose">
-      <h1 class="mb-4 text-4xl font-semibold text-gray-900 md:text-5xl">{frontmatter.title}</h1>
-      <p class="rounded-2xl bg-white/70 px-4 py-3 text-gray-600 ring-1 ring-inset ring-gray-200">{frontmatter.description}</p>
-    </header>
+  <header class="page-head grain">
+    <div class="wrap page-head__inner">
+      <p class="eyebrow">{SITE_NAME}</p>
+      <h1 class="anim-rise">{frontmatter.title}</h1>
+      <p class="lede anim-settle d2">{frontmatter.description}</p>
+    </div>
+  </header>
 
-    <div class="prose prose-lg mx-auto prose-headings:font-title prose-headings:text-gray-900 prose-a:text-indigo-700 prose-strong:text-gray-900">
+  <article class="section page-body">
+    <div class="wrap page-body__inner doc">
       <slot />
     </div>
   </article>
 </PEMFlowLayout>
+
+<style>
+  .page-head {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(70% 90% at 90% 0%, rgb(255 214 150 / 0.5) 0%, transparent 60%),
+      linear-gradient(180deg, var(--butter-50), var(--butter-100));
+  }
+
+  .page-head__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+  }
+
+  .page-head h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.4rem, 2.4vw + 1.7rem, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .page-body {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .page-body__inner {
+    max-width: 44rem;
+  }
+</style>

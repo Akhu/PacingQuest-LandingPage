@@ -1,71 +1,119 @@
 @import "tailwindcss";
 @config "../../tailwind.pacing.config.cjs";
 
+/* ==========================================================================
+   Pacing Quest — « Une journée de pacing »
+   Le site suit un ciel qui change au fil de la page : matin (beurre), midi
+   (ciel clair), soir (nuit étoilée), lendemain (papier). Les couleurs sont
+   celles de l'app : cartes pastel, curseurs indigo, météo soleil/mitigé/orage.
+   Zéro animation agressive : la page doit rester reposante à lire.
+   ========================================================================== */
+
 :root {
-    /* Dawn palette — warm, restorative */
-    --primary-color: #c14f26;   /* terracotta */
-    --primary-dark: #a03e20;
-    --secondary-color: #d9881d; /* honey */
-    --secondary-light: #eebb59;
-    --accent-color: #e87765;    /* warm coral */
-    --sage: #4f8051;            /* restorative green */
-    --text-color: #2e2620;      /* warm charcoal */
-    --text-muted: #6e6052;
-    --light-bg: #fdf8f2;        /* oat / cream */
-    --glass-bg: rgba(255, 251, 246, 0.72);
-    --glass-border: rgba(255, 246, 235, 0.55);
-    --focus-ring: #a03e20;
-    --header-height: 4.5rem;
+    color-scheme: light;
+
+    /* Ciel */
+    --paper: #fffdf6;
+    --butter-50: #fffaea;
+    --butter-100: #fff3cf;
+    --butter-200: #ffe7a3;
+    --sky-100: #e9ecff;
+    --sky-200: #d9defe;
+    --mint-100: #d7f3ea;
+    --blush-100: #fde8ef;
+    --blush-200: #fbd5e1;
+    --night-900: #10122b;
+    --night-800: #171a3d;
+    --night-700: #20255a;
+
+    /* Encre */
+    --ink: #1f2347;
+    --ink-2: #474c71;
+    --ink-3: #5d628a;
+
+    /* Accents (ceux de l'app) */
+    --indigo: #4347d9;
+    --indigo-deep: #2f32a8;
+    --coral: #e5486a;
+    --coral-ink: #c42e55;
+    --mint: #18b79b;
+    --mint-ink: #0b7a68;
+    --line: rgb(31 35 71 / 0.14);
+
+    /* Une seule police, arrondie et lisible : Nunito (et SF Pro Rounded en secours sur Apple) */
+    --font-display: 'Nunito Variable', 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body: var(--font-display);
+
+    --gutter: clamp(1.25rem, 5vw, 3.5rem);
+    --header-h: 4.25rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
     box-sizing: border-box;
 }
 
-/* Legacy portfolio nav (about page) */
-.hamburger {
-    padding-right: 20px;
-    cursor: pointer;
-}
-
-.hamburger .line {
-    display: block;
-}
-
 html {
     scroll-behavior: smooth;
-    /* Anchored sections land below the fixed header */
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
 }
 
-/* Base typography lives in the base layer so Tailwind utilities can override it */
 @layer base {
     body {
-        font-family: 'Nunito Variable', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-        color: var(--text-color);
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 1.1875rem;
+        font-weight: 500;
         line-height: 1.7;
-        background: var(--light-bg);
-        overflow-x: hidden;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
     }
 
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
-        font-weight: 600;
-        line-height: 1.12;
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 800;
+        line-height: 1.15;
         letter-spacing: -0.015em;
-        font-variation-settings: 'opsz' 72;
+        text-wrap: balance;
+    }
+
+    /* Pas d'italique : l'accent d'un titre passe seulement par la couleur */
+    h1 em,
+    h2 em,
+    h3 em {
+        font-style: normal;
+        color: var(--coral-ink);
+    }
+
+    strong,
+    b {
+        font-weight: 800;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    img {
+        max-width: 100%;
     }
 }
 
-/* Accessibility: visible keyboard focus everywhere, skip link */
+/* Accessibilité : focus visible partout, lien d'évitement */
 :focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 3px solid var(--indigo);
     outline-offset: 3px;
     border-radius: 0.5rem;
 }
 
-.on-dark :focus-visible {
-    --focus-ring: #eebb59;
+.on-night :focus-visible {
+    outline-color: var(--butter-200);
 }
 
 .skip-link {
@@ -74,9 +122,9 @@ html {
     left: 0.75rem;
     z-index: 10000;
     padding: 0.75rem 1.25rem;
-    border-radius: 9999px;
-    background: var(--primary-dark);
-    color: #fff;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
     font-weight: 700;
     transform: translateY(-200%);
     transition: transform 0.2s ease;
@@ -90,256 +138,277 @@ main:focus {
     outline: none;
 }
 
-/* Buttons — white on terracotta-600/700 keeps AA contrast (≥ 4.7:1) */
+/* ---------- Mise en page ---------- */
+
+.wrap {
+    width: min(100% - 2 * var(--gutter), 70rem);
+    margin-inline: auto;
+}
+
+.section {
+    position: relative;
+    padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+}
+
+.eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.55;
+}
+
+.on-night .eyebrow {
+    color: var(--butter-200);
+}
+
+.h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.05rem, 1.8vw + 1.5rem, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.on-night .h2 em {
+    color: var(--butter-200);
+}
+
+.lede {
+    margin: 0;
+    max-width: 34rem;
+    font-size: clamp(1.1875rem, 0.4vw + 1.1rem, 1.35rem);
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.on-night .lede {
+    color: rgb(237 235 255 / 0.82);
+}
+
+/* ---------- Boutons & liens ---------- */
+
 .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold leading-tight transition-[color,background-color,box-shadow,transform] duration-300 ease-out;
-    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ease), box-shadow 0.25s ease;
 }
 
-.btn-primary {
-    @apply bg-indigo-600 text-white shadow-md shadow-indigo-900/15 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-900/25;
+.btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
 }
 
-.btn-secondary {
-    @apply bg-white/85 text-indigo-700 ring-2 ring-inset ring-indigo-200 shadow-sm hover:bg-white hover:ring-indigo-300 hover:shadow-md;
+.btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 0.6rem 1.6rem -0.9rem rgb(31 35 71 / 0.7);
 }
 
-.btn-support {
-    @apply bg-amber-100 text-amber-900 ring-2 ring-inset ring-amber-300/70 shadow-sm hover:bg-amber-200 hover:shadow-md;
+.btn-ink:hover {
+    background: var(--indigo-deep);
+    transform: translateY(-2px);
 }
 
-/* Inline text links inside copy (FAQ answers, notes) */
+.btn-ghost {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.btn-ghost:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.on-night .btn-ghost {
+    color: var(--butter-100);
+    box-shadow: inset 0 0 0 2px rgb(255 243 207 / 0.65);
+}
+
+.on-night .btn-ghost:hover {
+    background: var(--butter-100);
+    color: var(--night-900);
+}
+
+.link,
 .text-link,
-.prose-answer a {
-    @apply font-semibold text-indigo-700 underline decoration-indigo-300 decoration-2 underline-offset-4 hover:decoration-indigo-700;
+.prose-answer a,
+.doc a {
+    color: var(--indigo-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    transition: text-decoration-color 0.2s ease;
 }
+
+.link:hover,
+.text-link:hover,
+.prose-answer a:hover,
+.doc a:hover {
+    text-decoration-color: currentColor;
+}
+
+.on-night .link {
+    color: var(--butter-200);
+}
+
+/* ---------- Texte des réponses (FAQ, mises à jour) ---------- */
 
 .prose-answer p + p {
-    margin-top: 0.75rem;
+    margin-top: 0.85rem;
 }
 
 .prose-answer ul {
-    @apply list-disc space-y-1.5 pl-5 marker:text-indigo-400;
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
 }
 
-/* Section Styles */
-.section {
-    @apply py-20 md:py-28 px-4 md:px-8 relative;
+.prose-answer li + li {
+    margin-top: 0.4rem;
 }
 
-.section-title {
-    @apply text-4xl md:text-5xl lg:text-6xl font-semibold mb-6 text-center text-gray-900;
+.prose-answer li::marker {
+    color: var(--coral);
 }
 
-.section-subtitle {
-    @apply text-lg md:text-xl text-gray-600 mb-14 text-center max-w-2xl mx-auto;
+/* ---------- Pages de texte (CGU…) ---------- */
+
+.doc {
+    color: var(--ink-2);
 }
 
-/* Gradient headline accent — darker stops keep ≥ 5:1 contrast on cream */
-.text-gradient {
-    @apply bg-gradient-to-r from-indigo-700 via-purple-700 to-amber-700 bg-clip-text text-transparent;
+.doc h2 {
+    margin: 3.5rem 0 1rem;
+    font-size: clamp(1.5rem, 0.8vw + 1.3rem, 1.9rem);
+    color: var(--ink);
 }
 
-/* Glass Card Effect */
-.glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+.doc p,
+.doc ul {
+    margin: 0 0 1.25rem;
 }
 
-/* Icon tile used by feature / privacy cards */
-.icon-tile {
-    @apply relative flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-200 to-amber-100;
+.doc ul {
+    padding-left: 1.25rem;
+    list-style: disc;
 }
 
-/* Gradient Backgrounds */
-.gradient-mesh {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(110% 90% at 50% -10%, rgba(255, 240, 224, 0.9) 0%, transparent 60%),
-        linear-gradient(180deg, #fdeede 0%, #fdf8f2 60%, #fdf8f2 100%);
+.doc li::marker {
+    color: var(--coral);
 }
 
-.gradient-mesh::before {
+.doc strong {
+    color: var(--ink);
+}
+
+/* ---------- Texture papier (grain très discret) ---------- */
+
+.grain::after {
     content: '';
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle at 28% 38%, rgba(232, 119, 101, 0.22) 0%, transparent 48%),
-                radial-gradient(circle at 72% 30%, rgba(217, 136, 29, 0.20) 0%, transparent 50%),
-                radial-gradient(circle at 55% 88%, rgba(193, 79, 38, 0.14) 0%, transparent 52%);
-    animation: mesh-float 24s ease-in-out infinite;
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.14  0 0 0 0 0.28  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-@keyframes mesh-float {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    33% { transform: translate(50px, -50px) rotate(5deg); }
-    66% { transform: translate(-50px, 50px) rotate(-5deg); }
+/* ---------- Mouvement : léger, et seulement si vous l'acceptez ---------- */
+
+@keyframes rise {
+    from {
+        transform: translateY(16px);
+    }
+    to {
+        transform: none;
+    }
 }
 
-/* Smooth Animations */
-@keyframes fade-in-up {
+@keyframes settle {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(12px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
     }
 }
 
-/* Transform-only entrance: never hides the LCP element */
-@keyframes rise {
-    from { transform: translateY(18px); }
-    to { transform: translateY(0); }
+@keyframes phone-in {
+    from {
+        transform: translateY(48px);
+    }
+    to {
+        transform: none;
+    }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-14px); }
+@media (prefers-reduced-motion: no-preference) {
+    .anim-rise {
+        animation: rise 0.9s var(--ease) both;
+    }
+
+    .anim-settle {
+        animation: settle 0.8s var(--ease) both;
+    }
+
+    .d1 {
+        animation-delay: 0.08s;
+    }
+    .d2 {
+        animation-delay: 0.16s;
+    }
+    .d3 {
+        animation-delay: 0.24s;
+    }
+    .d4 {
+        animation-delay: 0.32s;
+    }
+
+    @supports (animation-timeline: view()) {
+        .scroll-in {
+            animation: phone-in linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+    }
 }
 
-.animate-on-scroll {
-    opacity: 0;
-    animation: fade-in-up 0.8s ease-out forwards;
-}
-
-.animate-rise {
-    animation: rise 0.8s ease-out both;
-}
-
-.animate-float {
-    animation: float 6s ease-in-out infinite;
-}
-
-.animate-delay-1 { animation-delay: 0.1s; }
-.animate-delay-2 { animation-delay: 0.2s; }
-.animate-delay-3 { animation-delay: 0.3s; }
-.animate-delay-4 { animation-delay: 0.4s; }
-
-/* Scroll-reveal (IntersectionObserver-driven, staggerable).
-   Only hidden when JS is alive (.js on <html>) so content is never
-   blank if scripts fail or the observer never fires. */
-.js [data-reveal] {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    will-change: opacity, transform;
-}
-.js [data-reveal].is-visible {
-    opacity: 1;
-    transform: none;
-}
-
-/* Scroll progress bar */
-#scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 0%;
-    z-index: 9999;
-    background: linear-gradient(90deg, #c14f26, #e87765, #d9881d);
-    transition: width 0.1s linear;
-    pointer-events: none;
-}
-
-/* Sticky frosted header */
-#site-header {
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
-}
-#site-header.scrolled,
-#site-header:has(details[open]) {
-    background: rgba(253, 248, 242, 0.85);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 4px 24px -8px rgba(60, 30, 20, 0.18);
-}
-
-/* Mobile menu (native <details>, works without JS) */
-.mobile-menu > summary {
-    list-style: none;
-    cursor: pointer;
-}
-.mobile-menu > summary::-webkit-details-marker {
-    display: none;
-}
-
-/* FAQ disclosure chevron */
-.faq-item > summary {
-    list-style: none;
-    cursor: pointer;
-}
-.faq-item > summary::-webkit-details-marker {
-    display: none;
-}
-.faq-item[open] .faq-chevron {
-    transform: rotate(180deg);
-}
-
-/* Magnetic buttons */
-.btn-magnetic {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
-    will-change: transform;
-}
-
-/* Parallax decorative blobs */
-.parallax-blob {
-    will-change: transform;
-}
-
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-    [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-    .animate-on-scroll {
-        opacity: 1 !important;
-        animation: none !important;
-    }
-    .animate-float,
-    .animate-rise,
-    .gradient-mesh::before {
-        animation: none !important;
-    }
-    .parallax-blob,
-    .btn-magnetic {
-        transform: none !important;
-    }
     html {
         scroll-behavior: auto;
     }
-}
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #f3ede4;
-}
-
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #c14f26, #d9881d);
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #a03e20, #bd6915);
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
 }

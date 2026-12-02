@@ -44,7 +44,7 @@ Not available today: Android, Apple Watch, Apple Health integration.
 ## 🛠️ Tech Stack
 
 - **Astro** (static output) + **Tailwind CSS 4**
-- Self-hosted fonts via **Fontsource** (Fraunces + Nunito), no third-party requests
+- Self-hosted fonts via **Fontsource** (Nunito, a single rounded and legible family), no third-party requests
 - Minimal JavaScript (`public/scripts/animations.js`, progressive enhancement)
 
 ---
@@ -60,8 +60,14 @@ npm run preview   # serve dist/
 
 ### Updating content
 - Release notes, FAQ, links (App Store, Ko-fi, contact): `src/data/pacing-quest.js`
-- Images: put the source PNG in `public/images/pacingquest/`, then run `node scripts/optimize-images.mjs`
-- Social image: `scripts/og-image.html` (screenshot it at 1200×630 into `public/images/pacingquest/og-pacing-quest.jpg`)
+- App screenshots: `src/assets/app/*.webp` (full-resolution iPhone captures, 1206×2622). Astro generates the responsive WebP sizes at build time through `astro:assets`, and `src/components/pemflow/Phone.astro` draws the iPhone frame in CSS around them.
+- Social image: edit `scripts/og-image.html`, render it at 1200×630 with a Chromium browser (command in the file header) and save the JPEG to `public/images/pacingquest/og-pacing-quest.jpg`.
+
+### Refreshing the screenshots
+The captures come from the iOS simulator (iPhone 17 Pro, French, light + dark) with realistic demo data, never real health data:
+1. `python3 scripts/make-demo-csv.py demo.csv` generates 180 days of plausible entries (a few overexertion → crash episodes, a slowly improving fatigue trend, short journal notes).
+2. Import it with the app's own "Importer / Exporter vos données" screen, set the status bar with `xcrun simctl status_bar <udid> override --time 9:41 --batteryState discharging --batteryLevel 100`, then capture with `xcrun simctl io <udid> screenshot`.
+3. Convert the PNGs to WebP into `src/assets/app/` (same file names) and rebuild.
 
 ### ⚠️ Deployment
 `.github/workflows/main.yml` builds and publishes to Cloudflare Pages (`branch: main`) **only on pushes to `main`**: feature branches are never deployed.
